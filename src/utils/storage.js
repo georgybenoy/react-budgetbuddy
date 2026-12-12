@@ -11,8 +11,10 @@ const LEGACY_KEYS = [
 ];
 
 const DEFAULT_SETTINGS = {
-  currency: 'USD',
+  currency: 'INR',
 };
+
+const INR_MIGRATION_FLAG = 'budgetbuddy_inr_default_v1';
 
 function safeParse(raw, fallback) {
   if (raw === null || raw === undefined) return fallback;
@@ -61,7 +63,20 @@ export function loadAppState() {
     monthlyLimit: 0,
     categories: {},
   });
-  const settings = safeParse(rawSettings, { ...DEFAULT_SETTINGS });
+  let settings = safeParse(rawSettings, { ...DEFAULT_SETTINGS });
+
+  // Migrate pre-existing default USD sessions to INR once
+  try {
+    if (!localStorage.getItem(INR_MIGRATION_FLAG)) {
+      if (!settings?.currency || settings.currency === 'USD') {
+        settings = { ...settings, currency: 'INR' };
+        saveSettings(settings);
+      }
+      localStorage.setItem(INR_MIGRATION_FLAG, '1');
+    }
+  } catch {
+    // Ignore storage access errors
+  }
 
   return {
     transactions: Array.isArray(transactions) ? transactions : [],
@@ -76,7 +91,7 @@ export function loadAppState() {
           : {},
     },
     settings: {
-      currency: settings?.currency || 'USD',
+      currency: settings?.currency || 'INR',
     },
   };
 }

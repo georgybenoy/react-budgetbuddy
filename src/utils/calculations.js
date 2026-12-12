@@ -13,7 +13,7 @@ const MONTH_NAMES = [
   'Dec',
 ];
 
-export function formatCurrency(amount, currency = 'USD') {
+export function formatCurrency(amount, currency = 'INR') {
   const numeric = Number(amount) || 0;
   const locale = currency === 'INR' ? 'en-IN' : 'en-US';
   return new Intl.NumberFormat(locale, {
@@ -24,7 +24,7 @@ export function formatCurrency(amount, currency = 'USD') {
   }).format(numeric);
 }
 
-export function formatCompactCurrency(amount, currency = 'USD') {
+export function formatCompactCurrency(amount, currency = 'INR') {
   const numeric = Number(amount) || 0;
   const locale = currency === 'INR' ? 'en-IN' : 'en-US';
   return new Intl.NumberFormat(locale, {

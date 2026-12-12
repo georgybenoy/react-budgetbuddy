@@ -36,8 +36,8 @@ export const CATEGORY_COLORS = {
 };
 
 export const CURRENCY_OPTIONS = [
+  { code: 'INR', symbol: '₹', label: 'INR (₹)' },
   { code: 'USD', symbol: '$', label: 'USD ($)' },
   { code: 'EUR', symbol: '€', label: 'EUR (€)' },
   { code: 'GBP', symbol: '£', label: 'GBP (£)' },
-  { code: 'INR', symbol: '₹', label: 'INR (₹)' },
 ];

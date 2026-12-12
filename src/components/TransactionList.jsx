@@ -4,7 +4,7 @@ import { formatCurrency, formatDate } from '../utils/calculations';
 
 export default function TransactionList({
   transactions,
-  currency = 'USD',
+  currency = 'INR',
   onEdit,
   onDelete,
   compact = false,

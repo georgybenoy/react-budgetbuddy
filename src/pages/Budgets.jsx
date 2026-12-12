@@ -140,7 +140,7 @@ export default function Budgets() {
                 step="1"
                 value={monthlyInput}
                 onChange={(e) => setMonthlyDraft(e.target.value)}
-                placeholder="3500"
+                placeholder="25000"
                 className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 tabular-nums focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none"
               />
             </div>
@@ -268,7 +268,7 @@ export default function Budgets() {
                 step="1"
                 value={categoryInput}
                 onChange={(e) => setCategoryInput(e.target.value)}
-                placeholder="e.g., 450"
+                placeholder="e.g., 5000"
                 className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none"
               />
             </div>

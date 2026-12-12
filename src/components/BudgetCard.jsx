@@ -6,7 +6,7 @@ export default function BudgetCard({
   category,
   spent,
   limit,
-  currency = 'USD',
+  currency = 'INR',
   onEdit,
   onRemove,
 }) {

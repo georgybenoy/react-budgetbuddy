@@ -52,7 +52,7 @@ function CustomTooltip({ active, payload, currency }) {
   );
 }
 
-export default function IncomeExpenseChart({ data, currency = 'USD' }) {
+export default function IncomeExpenseChart({ data, currency = 'INR' }) {
   const hasAnyValues =
     data && data.some((d) => d.income > 0 || d.expenses > 0);
 

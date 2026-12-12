@@ -26,7 +26,7 @@ function CustomTooltip({ active, payload, currency }) {
   );
 }
 
-export default function ExpenseChart({ data, currency = 'USD' }) {
+export default function ExpenseChart({ data, currency = 'INR' }) {
   if (!data || !data.length) {
     return (
       <div className="flex h-72 flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/50 text-center">

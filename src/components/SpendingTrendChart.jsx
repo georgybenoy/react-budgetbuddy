@@ -36,7 +36,7 @@ function CustomTooltip({ active, payload, currency }) {
   );
 }
 
-export default function SpendingTrendChart({ data, currency = 'USD' }) {
+export default function SpendingTrendChart({ data, currency = 'INR' }) {
   const hasData = data && data.some((d) => d.expenses > 0 || d.income > 0);
 
   if (!hasData) {
