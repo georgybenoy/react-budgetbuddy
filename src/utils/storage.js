@@ -1,14 +1,14 @@
-import {
-  createSampleTransactions,
-  DEFAULT_CATEGORY_BUDGETS,
-  DEFAULT_MONTHLY_BUDGET,
-} from './constants';
-
 const STORAGE_KEYS = {
-  TRANSACTIONS: 'budgetbuddy_transactions_v1',
-  BUDGETS: 'budgetbuddy_budgets_v1',
-  SETTINGS: 'budgetbuddy_settings_v1',
+  TRANSACTIONS: 'budgetbuddy_transactions_v2',
+  BUDGETS: 'budgetbuddy_budgets_v2',
+  SETTINGS: 'budgetbuddy_settings_v2',
 };
+
+const LEGACY_KEYS = [
+  'budgetbuddy_transactions_v1',
+  'budgetbuddy_budgets_v1',
+  'budgetbuddy_settings_v1',
+];
 
 const DEFAULT_SETTINGS = {
   currency: 'USD',
@@ -23,25 +23,33 @@ function safeParse(raw, fallback) {
   }
 }
 
-export function createInitialDemoState() {
+export function createEmptyState() {
   return {
-    transactions: createSampleTransactions(),
+    transactions: [],
     budgets: {
-      monthlyLimit: DEFAULT_MONTHLY_BUDGET,
-      categories: { ...DEFAULT_CATEGORY_BUDGETS },
+      monthlyLimit: 0,
+      categories: {},
     },
     settings: { ...DEFAULT_SETTINGS },
   };
 }
 
 export function loadAppState() {
+  // Clear legacy v1 demo-seeded storage keys if present
+  try {
+    for (const legacyKey of LEGACY_KEYS) {
+      localStorage.removeItem(legacyKey);
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+
   const rawTx = localStorage.getItem(STORAGE_KEYS.TRANSACTIONS);
   const rawBudgets = localStorage.getItem(STORAGE_KEYS.BUDGETS);
   const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
 
-  // First-time visit: seed realistic demo data and persist immediately
   if (rawTx === null && rawBudgets === null) {
-    const initial = createInitialDemoState();
+    const initial = createEmptyState();
     saveTransactions(initial.transactions);
     saveBudgets(initial.budgets);
     saveSettings(initial.settings);
@@ -50,8 +58,8 @@ export function loadAppState() {
 
   const transactions = safeParse(rawTx, []);
   const budgets = safeParse(rawBudgets, {
-    monthlyLimit: DEFAULT_MONTHLY_BUDGET,
-    categories: { ...DEFAULT_CATEGORY_BUDGETS },
+    monthlyLimit: 0,
+    categories: {},
   });
   const settings = safeParse(rawSettings, { ...DEFAULT_SETTINGS });
 
@@ -61,7 +69,7 @@ export function loadAppState() {
       monthlyLimit:
         typeof budgets?.monthlyLimit === 'number' && budgets.monthlyLimit >= 0
           ? budgets.monthlyLimit
-          : DEFAULT_MONTHLY_BUDGET,
+          : 0,
       categories:
         budgets?.categories && typeof budgets.categories === 'object'
           ? budgets.categories
@@ -97,23 +105,8 @@ export function saveSettings(settings) {
   }
 }
 
-export function resetDemoStorage() {
-  const demo = createInitialDemoState();
-  saveTransactions(demo.transactions);
-  saveBudgets(demo.budgets);
-  saveSettings(demo.settings);
-  return demo;
-}
-
 export function clearAllStorage() {
-  const emptyState = {
-    transactions: [],
-    budgets: {
-      monthlyLimit: 0,
-      categories: {},
-    },
-    settings: { ...DEFAULT_SETTINGS },
-  };
+  const emptyState = createEmptyState();
   saveTransactions(emptyState.transactions);
   saveBudgets(emptyState.budgets);
   saveSettings(emptyState.settings);

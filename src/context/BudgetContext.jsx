@@ -2,7 +2,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import {
   clearAllStorage,
   loadAppState,
-  resetDemoStorage,
   saveBudgets,
   saveSettings,
   saveTransactions,
@@ -229,14 +228,6 @@ export function BudgetProvider({ children }) {
     [notify]
   );
 
-  const resetToDemo = useCallback(() => {
-    const demo = resetDemoStorage();
-    setTransactions(sortTransactionsDesc(demo.transactions));
-    setBudgets(demo.budgets);
-    setSettings(demo.settings);
-    notify('Sample demo data has been restored.');
-  }, [notify]);
-
   const clearAllData = useCallback(() => {
     const cleared = clearAllStorage();
     setTransactions([]);
@@ -264,7 +255,6 @@ export function BudgetProvider({ children }) {
       setCategoryBudget,
       removeCategoryBudget,
       updateSettings,
-      resetToDemo,
       clearAllData,
     }),
     [
@@ -285,7 +275,6 @@ export function BudgetProvider({ children }) {
       setCategoryBudget,
       removeCategoryBudget,
       updateSettings,
-      resetToDemo,
       clearAllData,
     ]
   );

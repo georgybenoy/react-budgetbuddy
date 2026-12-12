@@ -34,7 +34,7 @@
 ### Settings & Data Persistence (`/settings`)
 - **Currency Formatting:** Switch between `USD ($)`, `EUR (€)`, `GBP (£)`, and `INR (₹)`.
 - **Browser Persistence:** All state is stored in `localStorage` and survives page reloads.
-- **JSON Backup & Reset:** Export transactions, budgets, and settings as a `.json` backup, restore the sample demo dataset, or clear all data with confirmation dialogs.
+- **Backup & Reset:** Export transactions, budgets, and settings as a `.json` backup or reset all application data with a confirmation dialog.
 
 ---
 
@@ -74,11 +74,11 @@
 
 ## LocalStorage Data Model
 
-On first load, BudgetBuddy seeds realistic multi-month sample transactions and default budgets (`$3,500` overall monthly limit plus defaults across all 8 expense categories). Data is persisted under three `localStorage` keys:
+BudgetBuddy starts with a clean slate (`transactions: []`, `monthlyLimit: 0`, `categories: {}`) and persists your data in `localStorage` under three keys:
 
-- `budgetbuddy_transactions_v1` — Array of transaction objects (`{ id, title, amount, type, category, date, createdAt }`)
-- `budgetbuddy_budgets_v1` — `{ monthlyLimit, categories }`
-- `budgetbuddy_settings_v1` — `{ currency }`
+- `budgetbuddy_transactions_v2` — Array of transaction objects (`{ id, title, amount, type, category, date, createdAt }`)
+- `budgetbuddy_budgets_v2` — `{ monthlyLimit, categories }`
+- `budgetbuddy_settings_v2` — `{ currency }`
 
 ---
 

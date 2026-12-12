@@ -1,11 +1,5 @@
 import { useState } from 'react';
-import {
-  Database,
-  Download,
-  RefreshCw,
-  Sliders,
-  Trash2,
-} from 'lucide-react';
+import { Database, Download, Sliders, Trash2 } from 'lucide-react';
 import { useBudget } from '../context/BudgetContext';
 import ConfirmDialog from '../components/ConfirmDialog';
 import { CURRENCY_OPTIONS } from '../utils/constants';
@@ -17,12 +11,11 @@ export default function Settings() {
     budgets,
     settings,
     updateSettings,
-    resetToDemo,
     clearAllData,
     notify,
   } = useBudget();
 
-  const [confirmMode, setConfirmMode] = useState(null); // 'demo' | 'clear' | null
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
   const activeCategoryBudgetCount = Object.values(
     budgets.categories || {}
@@ -144,48 +137,29 @@ export default function Settings() {
           Reset Application Data
         </h2>
         <p className="mt-0.5 text-xs text-slate-500">
-          Restore the original sample dataset or wipe all records to start with a
-          clean slate.
+          Remove all recorded transactions, monthly budgets, and category limits to
+          start fresh.
         </p>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-5">
           <button
             type="button"
-            onClick={() => setConfirmMode('demo')}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
-          >
-            <RefreshCw className="h-4 w-4 text-slate-600" />
-            Restore Sample Demo Data
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setConfirmMode('clear')}
+            onClick={() => setIsConfirmOpen(true)}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700"
           >
             <Trash2 className="h-4 w-4" />
-            Clear All Data
+            Reset All Data
           </button>
         </div>
       </section>
 
       <ConfirmDialog
-        isOpen={confirmMode === 'demo'}
-        onClose={() => setConfirmMode(null)}
-        onConfirm={resetToDemo}
-        title="Restore Sample Demo Data?"
-        message="This will replace your current transactions and budget settings with the default BudgetBuddy sample data."
-        confirmLabel="Restore Demo Data"
-        variant="warning"
-      />
-
-      <ConfirmDialog
-        isOpen={confirmMode === 'clear'}
-        onClose={() => setConfirmMode(null)}
+        isOpen={isConfirmOpen}
+        onClose={() => setIsConfirmOpen(false)}
         onConfirm={clearAllData}
-        title="Clear All Application Data?"
+        title="Reset All Application Data?"
         message="This will permanently remove all transactions, monthly budgets, and category limits from LocalStorage. This action cannot be undone."
-        confirmLabel="Yes, Clear Everything"
+        confirmLabel="Yes, Reset Everything"
         variant="danger"
       />
     </div>
