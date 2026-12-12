@@ -249,14 +249,11 @@ export default function Dashboard() {
                 </div>
                 <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
-                    className={`h-full rounded-full ${
-                      item.status === 'exceeded'
-                        ? 'bg-rose-500'
-                        : item.status === 'warning'
-                          ? 'bg-amber-500'
-                          : 'bg-emerald-500'
-                    }`}
-                    style={{ width: `${item.clampedPercentage}%` }}
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{
+                      width: `${item.clampedPercentage}%`,
+                      backgroundColor: CATEGORY_COLORS[item.category] || '#64748B',
+                    }}
                   />
                 </div>
                 <p className="mt-1.5 text-[11px] text-slate-500 tabular-nums">

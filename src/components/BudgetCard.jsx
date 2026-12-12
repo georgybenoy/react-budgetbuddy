@@ -11,14 +11,7 @@ export default function BudgetCard({
   onRemove,
 }) {
   const statusInfo = getBudgetStatus(spent, limit);
-  const dotColor = CATEGORY_COLORS[category] || '#64748B';
-
-  const barColor =
-    statusInfo.status === 'exceeded'
-      ? 'bg-rose-500'
-      : statusInfo.status === 'warning'
-        ? 'bg-amber-500'
-        : 'bg-emerald-500';
+  const categoryColor = CATEGORY_COLORS[category] || '#64748B';
 
   const statusBadge =
     statusInfo.status === 'exceeded'
@@ -47,7 +40,7 @@ export default function BudgetCard({
         <div className="flex items-center gap-2.5">
           <span
             className="h-3 w-3 rounded-full"
-            style={{ backgroundColor: dotColor }}
+            style={{ backgroundColor: categoryColor }}
           />
           <h3 className="text-base font-semibold text-slate-900">{category}</h3>
         </div>
@@ -94,8 +87,11 @@ export default function BudgetCard({
       {/* Progress Bar */}
       <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
         <div
-          className={`h-full rounded-full transition-all duration-300 ${barColor}`}
-          style={{ width: `${statusInfo.clampedPercentage}%` }}
+          className="h-full rounded-full transition-all duration-300"
+          style={{
+            width: `${statusInfo.clampedPercentage}%`,
+            backgroundColor: categoryColor,
+          }}
         />
       </div>
 

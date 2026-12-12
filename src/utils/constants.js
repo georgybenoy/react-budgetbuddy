@@ -21,14 +21,14 @@ export const ALL_CATEGORIES = [...INCOME_CATEGORIES, ...EXPENSE_CATEGORIES];
 export const CATEGORY_COLORS = {
   // Income
   Salary: '#059669',
-  Freelance: '#10B981',
-  Investments: '#0D9488',
-  'Other Income': '#34D399',
+  Freelance: '#16A34A',
+  Investments: '#0891B2',
+  'Other Income': '#65A30D',
   // Expenses
   Food: '#EA580C',
   Shopping: '#7C3AED',
   Transportation: '#0284C7',
-  Education: '#2563EB',
+  Education: '#4F46E5',
   Entertainment: '#DB2777',
   Bills: '#D97706',
   Healthcare: '#0D9488',
